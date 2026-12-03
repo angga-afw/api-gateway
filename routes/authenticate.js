@@ -14,8 +14,8 @@ module.exports = (secret) => {
     try {
       jwt.verify(match[1], secret, {
         algorithms: ['HS256'],
-        issuer: 'pengguna-service',
-        audience: 'product-service'
+        issuer: 'pengguna',
+        audience: ['gateway', 'product']
       });
     } catch (error) {
       if (error instanceof jwt.JsonWebTokenError) {

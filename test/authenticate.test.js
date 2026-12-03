@@ -8,8 +8,8 @@ const jwt = require('jsonwebtoken');
 const secret = 'authentication-test-secret';
 const options = {
   algorithm: 'HS256',
-  issuer: 'pengguna-service',
-  audience: 'product-service',
+  issuer: 'pengguna',
+  audience: 'gateway',
   expiresIn: '1h'
 };
 
@@ -66,6 +66,7 @@ test('gateway validates JWTs and forwards only authorized requests', async (t) =
     jwt.sign({}, secret, { ...options, algorithm: 'HS384' }),
     jwt.sign({}, secret, { ...options, issuer: 'other-service' }),
     jwt.sign({}, secret, { ...options, audience: 'other-service' }),
+    jwt.sign({}, secret, { algorithm: 'HS256', expiresIn: '1h' }),
     jwt.sign({}, secret, { ...options, expiresIn: -1 }),
     jwt.sign({}, secret, { ...options, notBefore: '1h' })
   ];
@@ -75,7 +76,7 @@ test('gateway validates JWTs and forwards only authorized requests', async (t) =
   assert.equal(received.length, 0);
 
   const authorization = 'Bearer ' + jwt.sign({}, secret, options);
-  for (const path of ['/pengguna/profile', '/products/1']) {
+  for (const path of ['/pengguna', '/pengguna/profile', '/products/1']) {
     assert.equal(await request(origin, path, 'GET', authorization), 200);
     assert.deepEqual(received.pop(), { url: path, authorization });
   }

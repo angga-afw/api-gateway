@@ -6,7 +6,7 @@ const jwt = require('jsonwebtoken');
 
 const secret = 'proxy-test-secret';
 const token = jwt.sign({}, secret, {
-  algorithm: 'HS256', issuer: 'pengguna-service', audience: 'product-service'
+  algorithm: 'HS256', issuer: 'pengguna', audience: 'gateway'
 });
 
 async function listen(server) {
